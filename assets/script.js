@@ -2,34 +2,8 @@
 window.addEventListener("load", () => {
   setTimeout(
     () => document.getElementById("loader").classList.add("done"),
-    2000,
+    700,
   );
-});
-
-// Cursor
-const dot = document.querySelector(".cursor-dot"),
-  ring = document.querySelector(".cursor-ring");
-let mx = 0,
-  my = 0,
-  rx = 0,
-  ry = 0;
-window.addEventListener("mousemove", (e) => {
-  mx = e.clientX;
-  my = e.clientY;
-  dot.style.left = mx + "px";
-  dot.style.top = my + "px";
-});
-function loop() {
-  rx += (mx - rx) * 0.18;
-  ry += (my - ry) * 0.18;
-  ring.style.left = rx + "px";
-  ring.style.top = ry + "px";
-  requestAnimationFrame(loop);
-}
-loop();
-document.querySelectorAll("a,button,.chip,.proj,.info,.btn").forEach((el) => {
-  el.addEventListener("mouseenter", () => ring.classList.add("hover"));
-  el.addEventListener("mouseleave", () => ring.classList.remove("hover"));
 });
 
 // Particles
@@ -51,7 +25,7 @@ function resize() {
 }
 resize();
 addEventListener("resize", resize);
-const colors = ["#6366f1", "#ec4899", "#22d3ee", "#f59e0b"];
+const colors = ["#6688f5", "#818cf8", "#38bdf8", "#2dd4bf"];
 function draw() {
   ctx.clearRect(0, 0, W, H);
   for (let i = 0; i < parts.length; i++) {
@@ -84,7 +58,7 @@ function draw() {
   ctx.globalAlpha = 1;
   requestAnimationFrame(draw);
 }
-draw();
+if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) draw();
 
 // Intersection Observer
 const io = new IntersectionObserver(
@@ -92,14 +66,12 @@ const io = new IntersectionObserver(
     es.forEach((e) => {
       if (e.isIntersecting) {
         e.target.classList.add("in");
-        if (e.target.classList.contains("bar-fill"))
-          e.target.style.width = e.target.dataset.w + "%";
       }
     }),
   { threshold: 0.2 },
 );
 document
-  .querySelectorAll(".tl-item,.proj,.bar-fill")
+  .querySelectorAll(".tl-item,.proj")
   .forEach((el) => io.observe(el));
 
 // Active nav
